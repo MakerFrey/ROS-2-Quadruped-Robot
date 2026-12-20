@@ -6,17 +6,17 @@ URDF model of a quadruped robot with measurements based on a modified version of
 
 | **Robot Quadruped URDF Model** |
 |:---:|
-| ![Quadruped Robot Rviz2](/ROS-2-Quadruped-Robot/documentation/images/rvizRobot.png) |
+| ![Quadruped Robot Rviz2](documentation/images/rvizRobot.png) |
 | Source: screenshot from RViz2|
 
 | **Unitree Go2 EDU Plus XT16 Setup** (no camera) |
 |:---:|
-| ![Quadruped Robot XT LiDAR](/ROS-2-Quadruped-Robot/documentation/images/LiDARXT.png) |
+| ![Quadruped Robot XT LiDAR](documentation/images/LiDARXT.png) |
 | Source: [LiDAR XT-16 Image](https://support.unitree.com/home/en/developer/Payload) |
 
 |**Stock Unitree Go2 EDU Plus XT16 Setup** |
 |:---:|
-| ![Quadruped Robot Base](/ROS-2-Quadruped-Robot/documentation/images/Go2.png) |
+| ![Quadruped Robot Base](documentation/images/Go2.png) |
 | Source: [Go2 EDU Plus Image](https://github.com/gkgk0119gmail-arch/RUDOLPH_Go2-Edu) |
 
 ## Requirements
