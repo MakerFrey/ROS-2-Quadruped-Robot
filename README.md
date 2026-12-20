@@ -1,12 +1,12 @@
 # ROS 2 Quadruped Robot Model
 
-URDF model of a quadruped robot with measurements based on a modified version of the Unitree Go2 URDF model based on real measurements and potential additional modifications.
+Robot URDF model of a quadruped robot with measurements based on a modified version of the Unitree Go2 URDF model based on real measurements and potential additional modifications. This Repository serves as a guideline package for additional modifications that may be given to the model in the future.
 
 ## Preview
 
 | **Robot Quadruped URDF Model** |
 |:---:|
-| ![Quadruped Robot Rviz2](documentation/images/rvizRobot.png) |
+| ![Quadruped Robot RViz2](documentation/images/rvizRobot.png) |
 | Source: screenshot from RViz2|
 
 | **Unitree Go2 EDU Plus XT16 Setup** (no camera) |
@@ -78,7 +78,7 @@ This will launch:
 
 ### Configuring RViz2
 
-Ensure Rviz2 configurations are set to the following to ensure the robot is able to be displayed.
+Ensure RViz2 configurations are set to the following to ensure the robot is able to be displayed.
 
 | Setting | Value |  
 |---|---|
