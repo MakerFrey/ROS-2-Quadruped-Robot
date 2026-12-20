@@ -120,12 +120,15 @@ ROS-2-Quadruped-Robot/
 ## References
 - [ROS 2 Humble Documentation](https://docs.ros.org/en/humble/index.html)
 - [ROS 2 URDF tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html)
+- [Go2 EDU Plus Image](https://github.com/gkgk0119gmail-arch/RUDOLPH_Go2-Edu)
+- [Go2 Documents & Measurements](https://support.unitree.com/home/zh/developer/about_Go2) 
+- [Go2 English Documents & Measurements](https://support.unitree.com/home/en/developer/about_Go2)
 
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).
 
 
-## Contributors
+## Author
 
-- [Nicolas Frey](https://github.com/MakerFrey)
+[Nicolas Frey](https://github.com/MakerFrey)
