@@ -1,0 +1,1463 @@
+<?xml version="1.0"?>
+<robot name="quadruped_robot">
+
+  <!-- Colors -->
+  <material name="purple"><color rgba="0.9765 0.4078 0.0824 1.0" /></material> <!-- Orange though now for Mike the Tiger -->
+  <material name="gold"><color rgba="0.9765 0.4078 0.0824 1.0" /></material> <!-- Orange though now also for Mike the Tiger -->
+  <material name="white"><color rgba="1.0 1.0 1.0 1.0"/></material>
+  <material name="trans_blue"><color rgba="0 0 1.0 0.3"/></material>
+  <material name="black" ><color rgba="0.0 0.0 0.0 1.0" /></material>
+
+  <!-- Establishing a massless root frame for ROS 2 / Nav2 / KDL compatibility -->
+  <link name="base_link"/>
+
+  <joint name="base_link_to_base" type="fixed">
+    <parent link="base_link"/>
+    <child link="base"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Rigid Body Torso Link (Unitree Go2 Base) -->
+  <link name="base">
+    <visual>
+      <origin xyz="0.010 0 0.002" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.460 0.092 0.098"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.029" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.260 0.190 0.056"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.027" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.250 0.156 0.056"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.215 0 0.032" rpy="0 0.12 0"/>
+      <geometry>
+        <box size="0.145 0.104 0.046"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <visual>
+      <origin xyz="0.220 0 -0.030" rpy="0 0.22 0"/>
+      <geometry>
+        <box size="0.135 0.092 0.048"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.220 0 0.010" rpy="0 -0.18 0"/>
+      <geometry>
+        <box size="0.085 0.100 0.072"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.262 0 0.016" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.008 0.070 0.010"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.010 0 0.002" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.460 0.092 0.104"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.001" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.260 0.188 0.112"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.238 0 0.010" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.048 0.092 0.068"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.021112 0 -0.005366" rpy="0 0 0"/>
+      <mass value="6.921"/>
+      <inertia ixx="0.02448" ixy="0.00012166" ixz="0.0014849" iyy="0.098077" iyz="-3.12e-05" izz="0.107"/>
+    </inertial>
+  </link>
+
+
+  <!-- Head & Built-In Unitree Frames -->
+  <link name="imu"/>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base"/>
+    <child link="imu"/>
+    <origin xyz="-0.02557 0 0.04232" rpy="0 0 0"/>
+  </joint>
+
+  <link name="Head_upper">
+    <visual>
+      <origin xyz="0 0 0.004" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.048" length="0.086"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <visual>
+      <origin xyz="0.034 0 0.012" rpy="0 0.18 0"/>
+      <geometry>
+        <box size="0.026 0.082 0.068"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <visual>
+      <origin xyz="0.046 0 0.010" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.006 0.026 0.064"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.048 0 -0.006" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.009" length="0.004"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.09"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Head_upper_joint" type="fixed" dont_collapse="true">
+    <parent link="base"/>
+    <child link="Head_upper"/>
+    <origin xyz="0.285 0 0.01" rpy="0 0 0"/>
+  </joint>
+
+  <link name="Head_lower">
+    <visual>
+      <origin xyz="-0.004 0 0.018" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.004 0 0.004" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.043"/>
+      </geometry>
+      <material name="trans_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.047"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Head_lower_joint" type="fixed" dont_collapse="true">
+    <parent link="Head_upper"/>
+    <child link="Head_lower"/>
+    <origin xyz="0.008 0 -0.07" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_camera"/> <!-- Front camera link for when ready -->
+
+  <joint name="front_camera_joint" type="fixed">
+    <parent link="base"/>
+    <child link="front_camera"/>
+    <origin xyz="0.32715 -0.00003 0.04297" rpy="0 0 0"/>
+  </joint>
+
+  <link name="radar"/>
+
+  <joint name="radar_joint" type="fixed">
+    <parent link="base"/>
+    <child link="radar"/>
+    <origin xyz="0.28945 0 -0.046825" rpy="0 2.8782 0"/>
+  </joint>
+
+
+  <!-- Sensor Suite & Go2 EDU Plus Payloads -->
+  <!-- 1. Go2 EDU Expansion Dock (172.80 x 104.32 mm, twin 58.00 mm T-slot rails) -->
+  <link name="edu_dock_link">
+    <visual>
+      <origin xyz="0 0 -0.003" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1728 0.1043 0.020"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.029 0.0065" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1728 0.010 0.013"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.029 0.0065" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1728 0.010 0.013"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1728 0.1043 0.026"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.45"/>
+      <inertia ixx="0.000433293" ixy="0" ixz="0" iyy="0.00114509" iyz="0" izz="0.00152769"/>
+    </inertial>
+  </link>
+
+  <joint name="edu_dock_joint" type="fixed">
+    <parent link="base"/>
+    <child link="edu_dock_link"/>
+    <origin xyz="-0.0308 0 0.070" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 2. Hesai XT-16 CNC Riser & Protective Roll-Bar Guard -->
+  <link name="xt16_mount_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.100 0.100 0.0297"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.056 0.042 0.048" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0045" length="0.095"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.056 -0.042 0.048" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0045" length="0.095"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0.002 0.042 0.096" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.0045" length="0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0.002 -0.042 0.096" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.0045" length="0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0.060 0 0.096" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0045" length="0.088"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.100 0.100 0.0297"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.056 0 0.048" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.012 0.094 0.096"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.002 0 0.096" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.124 0.094 0.012"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.000136026" ixy="0" ixz="0" iyy="0.000136026" iyz="0" izz="0.00025"/>
+    </inertial>
+  </link>
+
+  <joint name="xt16_mount_body_joint" type="fixed">
+    <parent link="base"/>
+    <child link="xt16_mount_body"/>
+    <origin xyz="0.1454 0 0.07185" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 3. Hesai PandarXT-16 3D LiDAR (Phi 100/103 mm x 76 mm) -->
+  <link name="xt16_body">
+    <visual>
+      <origin xyz="0 0 -0.028" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0500" length="0.020"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.002" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0515" length="0.040"/>
+      </geometry>
+      <material name="trans_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.024" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0515" length="0.003"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.0315" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0505" length="0.013"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0515" length="0.076"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.83"/>
+      <inertia ixx="0.000949849" ixy="0" ixz="0" iyy="0.000949849" iyz="0" izz="0.00110068"/>
+    </inertial>
+  </link>
+
+  <joint name="xt16_body_joint" type="fixed">
+    <parent link="base"/>
+    <child link="xt16_body"/>
+    <origin xyz="0.1454 0 0.1247" rpy="0 0 0"/>
+  </joint>
+
+  <link name="hesai_lidar"/>
+
+  <joint name="hesai_lidar_joint" type="fixed">
+    <parent link="base"/>
+    <child link="hesai_lidar"/>
+    <origin xyz="0.1454 0 0.1331" rpy="0 0 1.570796"/>
+  </joint>
+
+
+  <!-- Leg Links & Joints -->
+  <!-- Front Left Leg - Leg 1 (FL) -->
+  <link name="FL_hip_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="0.000111842" ixy="0" ixz="0" iyy="5.9647e-05" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_hip_rotor_joint" type="fixed">
+    <parent link="base"/>
+    <child link="FL_hip_rotor"/>
+    <origin xyz="0.11215 0.04675 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FL_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.036 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.072 0.056 0.066"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.0675 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0675 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0054 0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="-3.01e-06" ixz="1.11e-06" iyy="0.000884" iyz="-1.42e-06" izz="0.000596"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="base"/>
+    <child link="FL_hip"/>
+    <origin xyz="0.1934 0.0465 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.83776" upper="0.83776" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FL_thigh_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_thigh_rotor_joint" type="fixed">
+    <parent link="FL_hip"/>
+    <child link="FL_thigh_rotor"/>
+    <origin xyz="0 -0.00015 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FL_thigh">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.004 0 -0.055" rpy="0 0.04 0"/>
+      <geometry>
+        <box size="0.052 0.025 0.110"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.002 0 -0.155" rpy="0 -0.02 0"/>
+      <geometry>
+        <box size="0.034 0.022 0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.570796 0"/>
+      <geometry>
+        <box size="0.213 0.0245 0.034"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="8.72e-05" ixz="-0.000289" iyy="0.0058" iyz="0.000808" izz="0.00103"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip"/>
+    <child link="FL_thigh"/>
+    <origin xyz="0 0.0955 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FL_calf_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_calf_rotor_joint" type="fixed">
+    <parent link="FL_thigh"/>
+    <child link="FL_calf_rotor"/>
+    <origin xyz="0 -0.03235 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FL_calf">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.014" length="0.124"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.120"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00548 -0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="3.4e-07" ixz="1.72e-05" iyy="0.0011" iyz="8.28e-06" izz="3.29e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh"/>
+    <child link="FL_calf"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.72271" upper="-0.83776" effort="45.43" velocity="15.70"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FL_calflower">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.068"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.011" length="0.065"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_calflower_joint" type="fixed">
+    <parent link="FL_calf"/>
+    <child link="FL_calflower"/>
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+  </joint>
+
+  <link name="FL_calflower1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.036"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_calflower1_joint" type="fixed">
+    <parent link="FL_calflower"/>
+    <child link="FL_calflower1"/>
+    <origin xyz="-0.010 0 -0.040" rpy="0 0.48 0"/>
+  </joint>
+
+  <link name="FL_foot">
+    <visual>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="7.744e-06" ixy="0" ixz="0" iyy="7.744e-06" iyz="0" izz="7.744e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="FL_calf"/>
+    <child link="FL_foot"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Front Right Leg - Leg 0 (FR) -->
+  <link name="FR_hip_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="0.000111842" ixy="0" ixz="0" iyy="5.9647e-05" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_hip_rotor_joint" type="fixed">
+    <parent link="base"/>
+    <child link="FR_hip_rotor"/>
+    <origin xyz="0.11215 -0.04675 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FR_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.036 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.072 0.056 0.066"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.0675 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0675 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0054 -0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="3.01e-06" ixz="1.11e-06" iyy="0.000884" iyz="1.42e-06" izz="0.000596"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="base"/>
+    <child link="FR_hip"/>
+    <origin xyz="0.1934 -0.0465 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.83776" upper="0.83776" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FR_thigh_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_thigh_rotor_joint" type="fixed">
+    <parent link="FR_hip"/>
+    <child link="FR_thigh_rotor"/>
+    <origin xyz="0 0.00015 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FR_thigh">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.004 0 -0.055" rpy="0 0.04 0"/>
+      <geometry>
+        <box size="0.052 0.025 0.110"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.002 0 -0.155" rpy="0 -0.02 0"/>
+      <geometry>
+        <box size="0.034 0.022 0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.570796 0"/>
+      <geometry>
+        <box size="0.213 0.0245 0.034"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="-8.72e-05" ixz="-0.000289" iyy="0.0058" iyz="-0.000808" izz="0.00103"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip"/>
+    <child link="FR_thigh"/>
+    <origin xyz="0 -0.0955 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FR_calf_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_calf_rotor_joint" type="fixed">
+    <parent link="FR_thigh"/>
+    <child link="FR_calf_rotor"/>
+    <origin xyz="0 0.03235 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="FR_calf">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.014" length="0.124"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.120"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00548 0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="-3.4e-07" ixz="1.72e-05" iyy="0.0011" iyz="-8.28e-06" izz="3.29e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh"/>
+    <child link="FR_calf"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.72271" upper="-0.83776" effort="45.43" velocity="15.70"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="FR_calflower">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.068"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.011" length="0.065"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_calflower_joint" type="fixed">
+    <parent link="FR_calf"/>
+    <child link="FR_calflower"/>
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+  </joint>
+
+  <link name="FR_calflower1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.036"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_calflower1_joint" type="fixed">
+    <parent link="FR_calflower"/>
+    <child link="FR_calflower1"/>
+    <origin xyz="-0.010 0 -0.040" rpy="0 0.48 0"/>
+  </joint>
+
+  <link name="FR_foot">
+    <visual>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="7.744e-06" ixy="0" ixz="0" iyy="7.744e-06" iyz="0" izz="7.744e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="FR_calf"/>
+    <child link="FR_foot"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Rear Left Leg - Leg 3 (RL) -->
+  <link name="RL_hip_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="0.000111842" ixy="0" ixz="0" iyy="5.9647e-05" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_hip_rotor_joint" type="fixed">
+    <parent link="base"/>
+    <child link="RL_hip_rotor"/>
+    <origin xyz="-0.11215 0.04675 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RL_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.036 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.072 0.056 0.066"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.0675 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0675 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0054 0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="3.01e-06" ixz="-1.11e-06" iyy="0.000884" iyz="-1.42e-06" izz="0.000596"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="base"/>
+    <child link="RL_hip"/>
+    <origin xyz="-0.1934 0.0465 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.83776" upper="0.83776" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RL_thigh_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_thigh_rotor_joint" type="fixed">
+    <parent link="RL_hip"/>
+    <child link="RL_thigh_rotor"/>
+    <origin xyz="0 -0.00015 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RL_thigh">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.004 0 -0.055" rpy="0 0.04 0"/>
+      <geometry>
+        <box size="0.052 0.025 0.110"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.002 0 -0.155" rpy="0 -0.02 0"/>
+      <geometry>
+        <box size="0.034 0.022 0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.570796 0"/>
+      <geometry>
+        <box size="0.213 0.0245 0.034"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="8.72e-05" ixz="-0.000289" iyy="0.0058" iyz="0.000808" izz="0.00103"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_thigh_joint" type="revolute">
+    <parent link="RL_hip"/>
+    <child link="RL_thigh"/>
+    <origin xyz="0 0.0955 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RL_calf_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_calf_rotor_joint" type="fixed">
+    <parent link="RL_thigh"/>
+    <child link="RL_calf_rotor"/>
+    <origin xyz="0 -0.03235 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RL_calf">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.014" length="0.124"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.120"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00548 -0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="3.4e-07" ixz="1.72e-05" iyy="0.0011" iyz="8.28e-06" izz="3.29e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_calf_joint" type="revolute">
+    <parent link="RL_thigh"/>
+    <child link="RL_calf"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.72271" upper="-0.83776" effort="45.43" velocity="15.70"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RL_calflower">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.068"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.011" length="0.065"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_calflower_joint" type="fixed">
+    <parent link="RL_calf"/>
+    <child link="RL_calflower"/>
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+  </joint>
+
+  <link name="RL_calflower1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.036"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_calflower1_joint" type="fixed">
+    <parent link="RL_calflower"/>
+    <child link="RL_calflower1"/>
+    <origin xyz="-0.010 0 -0.040" rpy="0 0.48 0"/>
+  </joint>
+
+  <link name="RL_foot">
+    <visual>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="7.744e-06" ixy="0" ixz="0" iyy="7.744e-06" iyz="0" izz="7.744e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="RL_calf"/>
+    <child link="RL_foot"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Rear Right Leg - Leg 2 (RR) -->
+  <link name="RR_hip_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="0.000111842" ixy="0" ixz="0" iyy="5.9647e-05" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_hip_rotor_joint" type="fixed">
+    <parent link="base"/>
+    <child link="RR_hip_rotor"/>
+    <origin xyz="-0.11215 -0.04675 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RR_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.036 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.072 0.056 0.066"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.0675 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.072"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0675 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.056"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0054 -0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="-3.01e-06" ixz="-1.11e-06" iyy="0.000884" iyz="1.42e-06" izz="0.000596"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="base"/>
+    <child link="RR_hip"/>
+    <origin xyz="-0.1934 -0.0465 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.83776" upper="0.83776" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RR_thigh_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_thigh_rotor_joint" type="fixed">
+    <parent link="RR_hip"/>
+    <child link="RR_thigh_rotor"/>
+    <origin xyz="0 0.00015 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RR_thigh">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.004 0 -0.055" rpy="0 0.04 0"/>
+      <geometry>
+        <box size="0.052 0.025 0.110"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.002 0 -0.155" rpy="0 -0.02 0"/>
+      <geometry>
+        <box size="0.034 0.022 0.118"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.044" length="0.024"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.570796 0"/>
+      <geometry>
+        <box size="0.213 0.0245 0.034"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.024" length="0.028"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="-8.72e-05" ixz="-0.000289" iyy="0.0058" iyz="-0.000808" izz="0.00103"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_thigh_joint" type="revolute">
+    <parent link="RR_hip"/>
+    <child link="RR_thigh"/>
+    <origin xyz="0 -0.0955 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RR_calf_rotor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.089"/>
+      <inertia ixx="5.9647e-05" ixy="0" ixz="0" iyy="0.000111842" iyz="0" izz="5.9647e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_calf_rotor_joint" type="fixed">
+    <parent link="RR_thigh"/>
+    <child link="RR_calf_rotor"/>
+    <origin xyz="0 0.03235 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="RR_calf">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.014" length="0.124"/>
+      </geometry>
+      <material name="gold"/>
+    </visual>
+    <collision>
+      <origin xyz="0.010 0 -0.060" rpy="0 -0.20 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.120"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00548 0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="-3.4e-07" ixz="1.72e-05" iyy="0.0011" iyz="-8.28e-06" izz="3.29e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_calf_joint" type="revolute">
+    <parent link="RR_thigh"/>
+    <child link="RR_calf"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.72271" upper="-0.83776" effort="45.43" velocity="15.70"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="RR_calflower">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.068"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.011" length="0.065"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_calflower_joint" type="fixed">
+    <parent link="RR_calf"/>
+    <child link="RR_calflower"/>
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+  </joint>
+
+  <link name="RR_calflower1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.036"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0155" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_calflower1_joint" type="fixed">
+    <parent link="RR_calflower"/>
+    <child link="RR_calflower1"/>
+    <origin xyz="-0.010 0 -0.040" rpy="0 0.48 0"/>
+  </joint>
+
+  <link name="RR_foot">
+    <visual>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="7.744e-06" ixy="0" ixz="0" iyy="7.744e-06" iyz="0" izz="7.744e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="RR_calf"/>
+    <child link="RR_foot"/>
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Gazebo Foot Contact Physics -->
+  <gazebo reference="FL_foot">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="FR_foot">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="RL_foot">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="RR_foot">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+</robot>

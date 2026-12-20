@@ -1,0 +1,9 @@
+# ROS 2 Colcon
+build/
+install/
+log/
+
+# VS Code & Python
+.vscode/
+__pycache__/
+*.pyc
